@@ -1,0 +1,39 @@
+# dependencies
+/node_modules
+
+# Next.js output
+/.next
+/out
+
+# local tooling and caches
+/.npm-cache
+*.tsbuildinfo
+*.tgz
+
+# environment files
+.env*
+!.env.example
+
+# OS and editor files
+.DS_Store
+Thumbs.db
+.vscode
+.idea
+node_modules/
+.next/
+.npm-cache/
+next/
+*.tgz
+.env
+.env.local
+.vercel/
+tsconfig.tsbuildinfo
+node_modules/
+.next/
+.npm-cache/
+next/
+*.tgz
+.env
+.env.local
+.vercel/
+tsconfig.tsbuildinfo

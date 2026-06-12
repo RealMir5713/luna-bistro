@@ -1,0 +1,31 @@
+@tailwind base;
+@tailwind components;
+@tailwind utilities;
+
+:root { --cream: #f6f0e4; --espresso: #211713; --gold: #c8a15a; }
+* { box-sizing: border-box; }
+html { scroll-behavior: smooth; }
+body { margin: 0; background: var(--cream); color: var(--espresso); font-family: "Avenir Next", "Segoe UI", "Helvetica Neue", sans-serif; -webkit-font-smoothing: antialiased; }
+::selection { background: #c8a15a; color: #211713; }
+
+@layer components {
+  .shell { @apply mx-auto w-full max-w-[1240px] px-5 sm:px-8 lg:px-10; }
+  .eyebrow { @apply text-[0.7rem] font-semibold uppercase tracking-[0.26em] text-gold; }
+  .display-title { @apply font-display text-5xl font-normal leading-[0.94] tracking-[-0.035em] sm:text-6xl lg:text-7xl; }
+  .section-pad { @apply py-20 sm:py-24 lg:py-28; }
+  .button-primary { @apply inline-flex min-h-12 items-center justify-center gap-3 rounded-full bg-gold px-7 py-3 text-xs font-bold uppercase tracking-[0.15em] text-espresso transition duration-300 hover:-translate-y-0.5 hover:bg-[#d8b66f] hover:shadow-lg focus:outline-none focus:ring-2 focus:ring-gold focus:ring-offset-2 focus:ring-offset-cream; }
+  .button-dark { @apply inline-flex min-h-12 items-center justify-center gap-3 rounded-full bg-espresso px-7 py-3 text-xs font-bold uppercase tracking-[0.15em] text-cream transition duration-300 hover:-translate-y-0.5 hover:bg-cocoa hover:shadow-lg focus:outline-none focus:ring-2 focus:ring-espresso focus:ring-offset-2 focus:ring-offset-cream; }
+  .button-outline { @apply inline-flex min-h-12 items-center justify-center gap-3 rounded-full border border-espresso/25 px-7 py-3 text-xs font-bold uppercase tracking-[0.15em] text-espresso transition duration-300 hover:-translate-y-0.5 hover:border-espresso hover:bg-espresso hover:text-cream focus:outline-none focus:ring-2 focus:ring-espresso focus:ring-offset-2 focus:ring-offset-cream; }
+  .field { @apply w-full rounded-xl border border-espresso/15 bg-white/60 px-4 py-3.5 text-sm text-espresso outline-none transition placeholder:text-espresso/35 focus:border-gold focus:bg-white focus:ring-2 focus:ring-gold/20; }
+}
+
+@keyframes slow-drift {
+  0%, 100% { transform: translate3d(-50%, -50%, 0) rotate(0deg); }
+  50% { transform: translate3d(calc(-50% + 8px), calc(-50% - 10px), 0) rotate(2deg); }
+}
+.slow-drift { animation: slow-drift 9s ease-in-out infinite; }
+
+@media (prefers-reduced-motion: reduce) {
+  html { scroll-behavior: auto; }
+  *, *::before, *::after { animation-duration: 0.01ms !important; animation-iteration-count: 1 !important; scroll-behavior: auto !important; transition-duration: 0.01ms !important; }
+}
